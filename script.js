@@ -3,7 +3,9 @@
 // to restrict usage of these keys to your specific domain (e.g., fahlevithing.com).
 (function() {
     var script = document.createElement('script');
-    script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js";
+    script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@3.12.1/dist/email.min.js";
+    script.integrity = "sha384-VDbnsk/qjpIVHPQMkJiROI+vW/7cw0k8TFYVLUabm7EWoLEDwcXh09XQ6gQ86Y0B";
+    script.crossOrigin = "anonymous";
     document.head.appendChild(script);
 })();
 
@@ -553,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (footerSocials) {
         const quoteEl = document.createElement('div');
         quoteEl.className = 'footer-quote';
-        quoteEl.innerHTML = `<span class="footer-quote-phrase">we know nothing.</span><span class="footer-quote-text">"what we know is a drop, what we don't know is an ocean"</span><span class="footer-quote-author">- Isaac Newton</span>`;
+        quoteEl.innerHTML = `<span class="footer-quote-phrase">we know nothing.</span><span class="footer-quote-text">"what we know is a drop, what we don't know is an ocean"</span><span class="footer-quote-author">- often attributed to Isaac Newton</span>`;
         footerSocials.parentNode.insertBefore(quoteEl, footerSocials);
     }
 
@@ -1220,8 +1222,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <div id="cookie-banner" class="cookie-banner">
                 <div class="cookie-content">
                     <div class="cookie-text">
-                        <p>We use cookies to improve your experience and analyze website traffic. By continuing to visit this site, you agree to our use of cookies. <br><span style="font-size: 0.9em; color: #666;">Kami menggunakan cookie untuk meningkatkan pengalaman Anda. Dengan melanjutkan, Anda menyetujui penggunaan cookie kami.</span> <a href="privacy.html">Learn more / Selengkapnya</a>.</p>
+                        <p>We use cookies to improve your experience and analyze website traffic. You can accept or reject analytics and advertising cookies. <br><span style="font-size: 0.9em; color: #666;">Kami menggunakan cookie untuk meningkatkan pengalaman Anda. Anda bisa menyetujui atau menolak cookie analitik dan iklan.</span> <a href="privacy.html">Learn more / Selengkapnya</a>.</p>
                     </div>
+                    <button id="reject-cookies" class="cookie-btn">Reject / Tolak</button>
                     <button id="accept-cookies" class="cookie-btn">Accept / Setuju</button>
                 </div>
             </div>
@@ -1233,6 +1236,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const banner = document.getElementById('cookie-banner');
             if (banner) banner.classList.add('show');
         }, 100);
+
+        const rejectBtn = document.getElementById('reject-cookies');
+        if (rejectBtn) {
+            rejectBtn.addEventListener('click', () => {
+                localStorage.setItem(cookieConsentKey, 'denied');
+                document.getElementById('cookie-banner').remove();
+            });
+        }
 
         // Handle Accept Click
         const acceptBtn = document.getElementById('accept-cookies');
@@ -1304,7 +1315,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 .catch((err) => {
                     console.error(err);
                     if (err.text && err.text.includes("recipients address is empty")) {
-                        alert("PENGATURAN DASHBOARD DIPERLUKAN:\nKolom 'To Email' di Template Contact (template_92xf4ac) masih kosong.\n\nSilakan buka dashboard EmailJS, edit template tersebut, dan isi 'To Email' dengan: fahlevithing@gmail.com");
+                        alert("Message could not be sent. Please email us directly.");
                     } else {
                         alert("Failed to send message: " + (err.text || JSON.stringify(err)));
                     }
@@ -1353,7 +1364,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     .catch((err) => {
                         console.error(err);
                         if (err.text && err.text.includes("recipients address is empty")) {
-                            alert("PENGATURAN DASHBOARD DIPERLUKAN:\nKolom 'To Email' di Template EmailJS (template_uvo492o) masih kosong.\n\nSilakan buka dashboard EmailJS, edit template tersebut, dan isi 'To Email' dengan: fahlevithing@gmail.com");
+                            alert("Message could not be sent. Please email us directly.");
                         } else {
                             alert("Subscription failed. Details: " + (err.text || JSON.stringify(err)));
                         }
@@ -1895,4 +1906,25 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const slug = location.pathname.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '');
+    const personal = ['what-the-fuck-is-love', 'broken-paper-of-me', 'i-was-never-a-blank-page',
+        'glitch-in-the-archive', 'yellow-bourbon-and-coldplay'];
+    const isPost = [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .some(s => s.textContent.includes('BlogPosting'));
+    const article = document.querySelector('article');
+    if (isPost && article && !personal.includes(slug)) {
+        const box = document.createElement('div');
+        box.className = 'site-disclaimer';
+        box.innerHTML = '<p>The views here are my own and do not represent my employer or any institution. Nothing here is investment advice.</p>' +
+            '<p lang="id">Tulisan ini adalah pandangan pribadi dan tidak mewakili instansi tempat saya bekerja atau lembaga mana pun. Isinya bukan nasihat investasi.</p>';
+        article.appendChild(box);
+    }
+    const reset = document.getElementById('cookie-settings');
+    if (reset) reset.addEventListener('click', () => {
+        localStorage.removeItem('fahlevithing_cookie_consent');
+        location.reload();
+    });
 });

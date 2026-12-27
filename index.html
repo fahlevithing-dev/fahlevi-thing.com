@@ -61,6 +61,7 @@
     }
     </script>
 
+    <script src="/consent-init.js"></script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -73,15 +74,6 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      
-      // Default Consent Mode (Denied until accepted)
-      const consentState = localStorage.getItem('fahlevithing_cookie_consent') ? 'granted' : 'denied';
-      gtag('consent', 'default', {
-        'ad_storage': consentState,
-        'analytics_storage': consentState,
-        'ad_user_data': consentState,
-        'ad_personalization': consentState
-      });
 
       gtag('js', new Date());
 
@@ -372,6 +364,6 @@
     </footer>
 
     <script src="translations.js?v=20261101"></script>
-    <script src="script.js?v=20261101"></script>
+    <script src="script.js?v=20261228"></script>
 </body>
 </html>
