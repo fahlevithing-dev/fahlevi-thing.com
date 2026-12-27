@@ -1222,7 +1222,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div id="cookie-banner" class="cookie-banner">
                 <div class="cookie-content">
                     <div class="cookie-text">
-                        <p>We use cookies to improve your experience and analyze website traffic. You can accept or reject analytics and advertising cookies. <br><span style="font-size: 0.9em; color: #666;">Kami menggunakan cookie untuk meningkatkan pengalaman Anda. Anda bisa menyetujui atau menolak cookie analitik dan iklan.</span> <a href="privacy.html">Learn more / Selengkapnya</a>.</p>
+                        <p>We use cookies to improve your experience and analyze website traffic. You can accept or reject analytics cookies. <br><span style="font-size: 0.9em; color: #666;">Kami menggunakan cookie untuk meningkatkan pengalaman Anda. Anda bisa menyetujui atau menolak cookie analitik.</span> <a href="privacy.html">Learn more / Selengkapnya</a>.</p>
                     </div>
                     <button id="reject-cookies" class="cookie-btn">Reject / Tolak</button>
                     <button id="accept-cookies" class="cookie-btn">Accept / Setuju</button>
